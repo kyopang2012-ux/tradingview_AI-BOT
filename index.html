@@ -147,6 +147,16 @@ textarea{width:100%;min-height:110px;background:#0e1118;color:var(--ink);border:
 .lr3 .d{text-align:end;font:600 13px "Inter Tight",sans-serif}
 .lr3 .cf{grid-column:2/4;font-size:12px;color:var(--mute)}
 .ohlc{font-size:13px;color:var(--mute)}
+.symin{display:flex;flex-direction:column;gap:6px;font-size:14px;margin:6px 0 14px}
+.symin input{background:#0e1118;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:15px "Inter Tight",ui-monospace,monospace;width:100%}
+.upd{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px}
+.upd h3{margin:0}
+.upd details{background:#1f2330;border-radius:8px;padding:8px 12px}
+.upd summary{cursor:pointer;font-weight:600;color:var(--hi)}
+.upd ol{margin:8px 0 4px;padding-inline-start:22px;font-size:14px}
+.upd ol li{margin-bottom:4px}
+#bm{max-height:120px;white-space:pre-wrap;word-break:break-all}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--blue);color:#fff;padding:10px 16px;border-radius:10px;z-index:99;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.5);max-width:92vw}
 .ohlc b{color:var(--hi);font:600 13px "Inter Tight",sans-serif}
 @media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tfl{grid-template-columns:minmax(0,1fr)}.sigs{grid-template-columns:1fr}.lr{grid-template-columns:40px minmax(0,1fr) 72px 56px}.stamp b{font-size:24px}}
@@ -206,9 +216,34 @@ textarea{width:100%;min-height:110px;background:#0e1118;color:var(--ink);border:
 <section class="band" id="update" style="background:#161a25;border-block:1px solid var(--line)">
  <div class="wrap">
   <h2>更新數據</h2>
-  <p class="sub">想 Bot 用最新數據重新分析：① 用電腦瀏覽器（Chrome）打開 TradingView 網頁版、你嘅 layout；② F12 → Console，貼上下面段 script → Enter；③ 每隻股票約 45 秒，完成後 JSON（連原版 Dashboard 顏色）會自動複製，貼入下面個格，撳「載入」。要改股票，就改 script 嘅 SYMS。港股收市後請等 15 分鐘先擷取（延遲報價），否則最後 15 分鐘未入數。</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" id="cps">複製 script</button><span class="sub" id="cpsMsg"></span></div>
-  <pre id="snip"></pre>
+  <p class="sub">由你 TradingView 圖表重新擷取三個 Dashboard，Bot 會即刻重新分析。手機同電腦都得。港股收市後請等 15 分鐘先擷取（延遲報價），否則最後 15 分鐘未入數。</p>
+  <label class="symin">股票（TradingView 代號，用逗號分隔；改完下面兩段碼會自動更新）<input id="syms" value="HSI:HSI, HKEX:HSI1!, NASDAQ:NDX, NASDAQ:TSLA, NASDAQ:NVDA" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+  <div class="upd">
+   <h3>📱 手機：書籤一撳就擷取</h3>
+   <p class="sub" style="margin:0">一次過擷取上面所有股票（每隻約 45 秒），完成後撳「開啟 Trading AI Bot」就會自動載入同分析，唔使貼任何嘢。</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn pri" id="cpb">複製書籤碼</button><span class="sub" id="cpbMsg"></span></div>
+   <details open><summary>iPhone（Safari）</summary><ol>
+    <li>撳上面「複製書籤碼」。</li>
+    <li>Safari 隨便開一頁 → 分享 → 「加入書籤」，名稱改做「AI Bot 擷取」→ 儲存。</li>
+    <li>打開書籤（📖）→ 編輯 → 撳「AI Bot 擷取」→ 將網址清走，貼上書籤碼 → 完成。（只需要做一次）</li>
+    <li>用 Safari 打開你嘅 TradingView 圖表頁（tradingview.com/chart/…，<b>唔好用 TradingView App</b>），等圖表同指標載入完。</li>
+    <li>打開書籤 → 撳「AI Bot 擷取」。畫面底會出現進度框，保持螢幕開住、留喺嗰頁。</li>
+    <li>完成後撳「開啟 Trading AI Bot」。</li></ol></details>
+   <details><summary>Android（Chrome）</summary><ol>
+    <li>撳上面「複製書籤碼」。</li>
+    <li>Chrome 隨便將一頁加入書籤（☆）→ 去「書籤」→ 長按嗰個書籤 → 編輯：名稱「AI Bot 擷取」，網址貼上書籤碼。（只需要做一次）</li>
+    <li>用 Chrome 打開你嘅 TradingView 圖表頁（唔好用 App），等圖表同指標載入完。</li>
+    <li>喺網址列輸入「AI Bot 擷取」，喺建議清單撳嗰個<b>書籤</b>（唔係搜尋結果）。</li>
+    <li>保持螢幕開住；完成後撳「開啟 Trading AI Bot」。</li></ol></details>
+   <p class="sub" style="margin:0">睇唔到指標或者進度框話搵唔到圖表：喺瀏覽器選單揀「要求桌面版網站」再試。擷取期間圖表會逐隻股票、逐個時框轉，完成後會還原。</p>
+   <pre id="bm"></pre>
+  </div>
+  <div class="upd">
+   <h3>💻 電腦：Chrome Console</h3>
+   <p class="sub" style="margin:0">用電腦 Chrome 打開 TradingView 網頁版你嘅 layout → F12 → Console，貼上下面段 script → Enter；完成後 JSON 會自動複製，貼入下面個格，撳「載入並重新分析」。</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="cps">複製 script</button><span class="sub" id="cpsMsg"></span></div>
+   <pre id="snip"></pre>
+  </div>
   <textarea id="ta" placeholder="喺度貼上 script 輸出嘅 JSON"></textarea>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;align-items:center"><button class="btn pri" id="load">載入並重新分析</button><button class="btn" id="reset">還原內置數據</button><span class="sub" id="msg"></span></div>
  </div>
@@ -425,6 +460,7 @@ if (typeof module !== "undefined") module.exports = {botFromRaw, rawQuote, rawVa
 <script>
 {
 const SNIPPET = "(async () => {\n  // Trading AI Bot 數據擷取 v2（連 Dashboard 原版顏色）\n  // ① 用電腦 Chrome 打開 TradingView 網頁版你嘅 layout（要有 TL+CTX 8.5 + 兩個 Context Indicators:V9.1）\n  // ② F12 → Console → 貼上整段 → Enter；每隻約 45 秒（5 隻約 4 分鐘），完成後自動複製 JSON，貼返入 Trading AI Bot「更新數據」\n  // ③ 收市後請等 15 分鐘先擷取（港股延遲報價），否則最後 15 分鐘未入數\n  // 想加股票就喺 SYMS 加：[\"700\",\"HKEX:700\"]、[\"9988\",\"HKEX:9988\"]、[\"DELL\",\"NYSE:DELL\"]\n  const SYMS = [[\"HSI\",\"HSI:HSI\"],[\"HSI1!\",\"HKEX:HSI1!\"],[\"NDX\",\"NASDAQ:NDX\"],[\"TSLA\",\"NASDAQ:TSLA\"],[\"NVDA\",\"NASDAQ:NVDA\"]];\n  const TFS = [\"60\",\"240\",\"1D\",\"1W\",\"1M\"];\n  const ac = TradingViewApi.activeChart(), sleep = ms => new Promise(r => setTimeout(r, ms));\n  const orig = [ac.symbol(), ac.resolution()], RE = /TL\\+CTX 8\\.5|Context Indicators:V9\\.1/;\n  const prims = x => !x ? [] : x._primitiveById ? [...x._primitiveById.values()] : x instanceof Map ? [...x.values()].flatMap(prims) : [];\n  const pal = [], pi = new Map();\n  const P = n => { if (n == null) return -1; n = n >>> 0;\n    const h = \"#\" + [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255].map(v => v.toString(16).padStart(2, \"0\")).join(\"\");\n    if (!pi.has(h)) { pi.set(h, pal.length); pal.push(h); } return pi.get(h); };\n  const mode = a => { const m = new Map(); a.forEach(x => m.set(x, (m.get(x) || 0) + 1)); return [...m].sort((x, y) => y[1] - x[1])[0][0]; };\n  const grab = () => { const out = {tl: [], ctx: []};\n    for (const st of ac.getAllStudies()) { if (!RE.test(st.name)) continue;\n      const g = ac.getStudyById(st.id)._study.graphics(), cells = prims(g.dwgtablecells());\n      for (const t of prims(g.dwgtables())) { const cs = cells.filter(c => c.tableId === t.id); if (!cs.length) continue;\n        const al = mode(cs.map(c => c.horizontalTextAlignment || \"center\")), fs = mode(cs.map(c => c.fontSize || \"\"));\n        const T = {id: t.id, r: t.rows, c: t.columns, pos: t.position, bg: P(t.backgroundColorIndex), bd: P(t.borderColorIndex), bw: t.borderWidth, fr: P(t.frameColorIndex), fw: t.frameWidth, al, fs,\n          cells: cs.sort((a, b) => a.row - b.row || a.column - b.column).map(c => { const o = [c.row, c.column, String(c.text ?? \"\"), P(c.backgroundColorIndex), P(c.textColorIndex)];\n            const ca = c.horizontalTextAlignment || \"center\", cf = c.fontSize || \"\";\n            if ((c.colSpan || 1) > 1 || (c.rowSpan || 1) > 1 || ca !== al || cf !== fs) o.push(c.colSpan || 1, c.rowSpan || 1, ca === al ? 0 : ca, cf === fs ? 0 : cf); return o; })};\n        (/TL\\+CTX/.test(st.name) ? out.tl : out.ctx).push(T); } }\n    return out; };\n  const sig = () => JSON.stringify(grab().tl.map(t => t.cells.map(c => c[2])));\n  const bars = () => { try { const b = ac.chartModel().mainSeries().bars(), i = b.lastIndex(); return [b.valueAt(i).slice(0, 6), (b.valueAt(i - 1) || [])[4]]; } catch (e) { return [null, null]; } };\n  const d = {};\n  for (const [k, s] of SYMS) { d[k] = {sym: s, tf: {}};\n    for (const t of TFS) { const before = sig(), t0 = Date.now();\n      await new Promise(r => ac.setSymbol(s, r)); if (ac.resolution() !== t) await new Promise(r => ac.setResolution(t, r));\n      while (Date.now() - t0 < 60000) { await sleep(1500);\n        const busy = ac.getAllStudies().some(x => RE.test(x.name) && ac.getStudyById(x.id).isLoading());\n        if (!busy && sig() !== before && Date.now() - t0 > 5000) break; }\n      await sleep(2500);\n      const [bar, prev] = bars();\n      d[k].tf[t] = Object.assign(grab(), {bar, ts: Date.now()}, t === \"1D\" ? {prev} : {});\n      if (t === \"1D\") try { d[k].name = (ac.symbolExt() || {}).description || s; } catch (e) {}\n      console.log(\"✓\", k, t); } }\n  await new Promise(r => ac.setSymbol(orig[0], r)); await new Promise(r => ac.setResolution(orig[1], r));\n  const json = JSON.stringify({v: 2, order: SYMS.map(x => x[0]), pal, d}); window.__botJSON = json;\n  try { copy(json); console.log(\"✅ 已複製 JSON（\" + Math.round(json.length / 1024) + \" KB），貼返入 Trading AI Bot 嘅「更新數據」\"); } catch (e) { console.log(\"複製唔到，請手動複製下面 JSON\"); console.log(json); }\n  return \"done\";\n})();\n";
+const MOBILE = "(async () => {\nconst BOT = \"https://kyopang2012-ux.github.io/tradingview_AI-BOT/\";\nconst SYMS = __SYMS__;\nconst TFS = [\"60\",\"240\",\"1D\",\"1W\",\"1M\"], TFL = {\"60\":\"1H\",\"240\":\"4H\",\"1D\":\"1D\",\"1W\":\"1W\",\"1M\":\"1M\"};\nconst old = document.getElementById(\"kyoBotBox\"); if (old) old.remove();\nconst box = document.createElement(\"div\"); box.id = \"kyoBotBox\";\nbox.style.cssText = \"position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;background:#1e222d;color:#d1d4dc;border:2px solid #2962ff;border-radius:12px;padding:12px 14px;font:15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 4px 24px rgba(0,0,0,.6)\";\ndocument.body.appendChild(box);\nconst B = \"padding:9px 14px;margin:8px 8px 0 0;border-radius:8px;border:0;font-size:15px;\";\nconst say = h => { box.innerHTML = '<b style=\"color:#5bb8cc\">Trading AI Bot 擷取<\/b><br>' + h; };\nconst closeBtn = () => { const b = document.createElement(\"button\"); b.textContent = \"關閉\"; b.style.cssText = B + \"background:#363a45;color:#fff\"; b.onclick = () => box.remove(); box.appendChild(b); };\nconst fail = m => { say('<span style=\"color:#ff7a85\">' + m + \"<\/span>\"); closeBtn(); };\nif (!window.TradingViewApi || !TradingViewApi.activeChart) return fail(\"搵唔到 TradingView 圖表。請用手機瀏覽器（唔好用 TradingView App）打開你嘅圖表頁 tradingview.com/chart/…，等圖表載入完先撳書籤。\");\nconst ac = TradingViewApi.activeChart(), sleep = ms => new Promise(r => setTimeout(r, ms));\nconst orig = [ac.symbol(), ac.resolution()], RE = /TL\\+CTX 8\\.5|Context Indicators:V9\\.1/;\nif (!ac.getAllStudies().some(s => RE.test(s.name))) return fail(\"圖表上搵唔到 TL+CTX 8.5 / Context Indicators:V9.1。請打開有呢兩個指標嘅 layout 再試；如果睇唔到指標，喺瀏覽器選單揀「要求桌面版網站」。\");\nconst prims = x => !x ? [] : x._primitiveById ? [...x._primitiveById.values()] : x instanceof Map ? [...x.values()].flatMap(prims) : [];\nconst pal = [], pi = new Map();\nconst P = n => { if (n == null) return -1; n = n >>> 0;\nconst h = \"#\" + [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255].map(v => v.toString(16).padStart(2, \"0\")).join(\"\");\nif (!pi.has(h)) { pi.set(h, pal.length); pal.push(h); } return pi.get(h); };\nconst mode = a => { const m = new Map(); a.forEach(x => m.set(x, (m.get(x) || 0) + 1)); return [...m].sort((x, y) => y[1] - x[1])[0][0]; };\nconst grab = () => { const out = {tl: [], ctx: []};\nfor (const st of ac.getAllStudies()) { if (!RE.test(st.name)) continue;\nconst g = ac.getStudyById(st.id)._study.graphics(), cells = prims(g.dwgtablecells());\nfor (const t of prims(g.dwgtables())) { const cs = cells.filter(c => c.tableId === t.id); if (!cs.length) continue;\nconst al = mode(cs.map(c => c.horizontalTextAlignment || \"center\")), fs = mode(cs.map(c => c.fontSize || \"\"));\nconst T = {id: t.id, r: t.rows, c: t.columns, pos: t.position, bg: P(t.backgroundColorIndex), bd: P(t.borderColorIndex), bw: t.borderWidth, fr: P(t.frameColorIndex), fw: t.frameWidth, al, fs,\ncells: cs.sort((a, b) => a.row - b.row || a.column - b.column).map(c => { const o = [c.row, c.column, String(c.text ?? \"\"), P(c.backgroundColorIndex), P(c.textColorIndex)];\nconst ca = c.horizontalTextAlignment || \"center\", cf = c.fontSize || \"\";\nif ((c.colSpan || 1) > 1 || (c.rowSpan || 1) > 1 || ca !== al || cf !== fs) o.push(c.colSpan || 1, c.rowSpan || 1, ca === al ? 0 : ca, cf === fs ? 0 : cf); return o; })};\n(/TL\\+CTX/.test(st.name) ? out.tl : out.ctx).push(T); } }\nreturn out; };\nconst sig = () => JSON.stringify(grab().tl.map(t => t.cells.map(c => c[2])));\nconst bars = () => { try { const b = ac.chartModel().mainSeries().bars(), i = b.lastIndex(); return [b.valueAt(i).slice(0, 6), (b.valueAt(i - 1) || [])[4]]; } catch (e) { return [null, null]; } };\nconst d = {}, total = SYMS.length * TFS.length; let n = 0;\ntry {\nfor (const [k, s] of SYMS) { d[k] = {sym: s, tf: {}};\nfor (const t of TFS) { n++; say(`進行中 ${n} / ${total}：<b>${k}<\/b> ${TFL[t]} 圖…<br><span style=\"color:#9598a6\">請保持螢幕開住、留喺呢頁；完成後圖表會還原。<\/span>`);\nconst before = sig(), t0 = Date.now();\nawait new Promise(r => ac.setSymbol(s, r)); if (ac.resolution() !== t) await new Promise(r => ac.setResolution(t, r));\nwhile (Date.now() - t0 < 60000) { await sleep(1500);\nconst busy = ac.getAllStudies().some(x => RE.test(x.name) && ac.getStudyById(x.id).isLoading());\nif (!busy && sig() !== before && Date.now() - t0 > 5000) break; }\nawait sleep(2500);\nconst [bar, prev] = bars(), g = grab();\nif (!g.tl.length) throw new Error(`${k} ${TFL[t]} 讀唔到 TL+CTX Dashboard`);\nd[k].tf[t] = Object.assign(g, {bar, ts: Date.now()}, t === \"1D\" ? {prev} : {});\nif (t === \"1D\") try { d[k].name = (ac.symbolExt() || {}).description || s; } catch (e) {} } }\n} catch (e) { try { await new Promise(r => ac.setSymbol(orig[0], r)); await new Promise(r => ac.setResolution(orig[1], r)); } catch (x) {} return fail(\"擷取失敗：\" + e.message); }\nawait new Promise(r => ac.setSymbol(orig[0], r)); await new Promise(r => ac.setResolution(orig[1], r));\nconst json = JSON.stringify({v: 2, order: SYMS.map(x => x[0]), pal, d});\nlet url = null;\ntry { const cs = new Blob([new TextEncoder().encode(json)]).stream().pipeThrough(new CompressionStream(\"gzip\"));\nconst u8 = new Uint8Array(await new Response(cs).arrayBuffer()); let bin = \"\"; for (let i = 0; i < u8.length; i += 8192) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 8192));\nurl = BOT + \"#d=\" + btoa(bin).replace(/\\+/g, \"-\").replace(/\\//g, \"_\").replace(/=+$/, \"\"); } catch (e) {}\nsay(`完成 ✓ ${SYMS.length} 隻 × 5 個時框（${Math.round(json.length / 1024)} KB）<br>` + (url ? \"撳下面個掣，Bot 會自動載入同分析。\" : \"呢部機唔支援壓縮，請撳「複製 JSON」，再貼入 Bot 嘅「更新數據」。\"));\nif (url) { const o = document.createElement(\"button\"); o.textContent = \"開啟 Trading AI Bot\"; o.style.cssText = B + \"background:#2962ff;color:#fff;font-weight:700\"; o.onclick = () => { const w = window.open(url, \"_blank\"); if (!w) location.href = url; }; box.appendChild(o); }\nconst c = document.createElement(\"button\"); c.textContent = \"複製 JSON\"; c.style.cssText = B + \"background:#089981;color:#fff\";\nc.onclick = async () => { try { await navigator.clipboard.writeText(json); } catch (e) { const ta = document.createElement(\"textarea\"); ta.value = json; box.appendChild(ta); ta.select(); document.execCommand(\"copy\"); ta.remove(); } c.textContent = \"已複製 ✓\"; };\nbox.appendChild(c); closeBtn(); window.__botJSON = json;\n})();";
 const META = {note: "港股午市交易時段擷取（TradingView 延遲 15 分鐘報價）；NDX 為上一個美股交易日收市"};
 const hkt = (ms, withDate) => { const d = new Date(ms + 8 * 3600e3), z = n => String(n).padStart(2, "0"); return (withDate ? `${d.getUTCFullYear()}-${z(d.getUTCMonth() + 1)}-${z(d.getUTCDate())} ` : "") + `${z(d.getUTCHours())}:${z(d.getUTCMinutes())}`; };
 const span = p => { const ts = Object.values(p.d).flatMap(s => Object.values(s.tf).map(t => t.ts)).filter(Boolean); return ts.length ? `${hkt(Math.min(...ts), true)}–${hkt(Math.max(...ts))} HKT` : "—"; };
@@ -557,8 +593,25 @@ function renderAll(){ analyzeAll(); renderTix(); renderSum(); renderDetail(); re
   ].map(n => `<li>${esc(n)}</li>`).join("");
 }
 
-document.getElementById("snip").textContent = SNIPPET;
-document.getElementById("cps").onclick = async () => { const m = document.getElementById("cpsMsg"); try { await navigator.clipboard.writeText(SNIPPET); m.textContent = "已複製 ✓"; } catch (e) { m.textContent = "複製唔到，請手動選取上面段 script"; } };
+const symList = () => (document.getElementById("syms").value || "").split(/[,，\s]+/).map(x => x.trim().toUpperCase()).filter(Boolean).map(x => [x.includes(":") ? x.split(":").pop() : x, x]);
+const codes = () => { const L = JSON.stringify(symList()); return {snip: SNIPPET.replace(/const SYMS = \[.*?\];/, "const SYMS = " + L + ";"), mob: "javascript:" + encodeURIComponent(MOBILE.replace("__SYMS__", L))}; };
+function renderCodes(){ const c = codes(); document.getElementById("snip").textContent = c.snip; document.getElementById("bm").textContent = c.mob; }
+document.getElementById("syms").addEventListener("input", renderCodes); renderCodes();
+async function copyTxt(txt, m, okMsg){ try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (x) {} ta.remove(); } m.textContent = okMsg; }
+document.getElementById("cps").onclick = () => copyTxt(codes().snip, document.getElementById("cpsMsg"), "已複製 ✓");
+document.getElementById("cpb").onclick = () => copyTxt(codes().mob, document.getElementById("cpbMsg"), "已複製 ✓ 依家去加書籤");
+function toast(t){ const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 6000); }
+async function importHash(){ const m = location.hash.match(/^#d=([A-Za-z0-9_-]+)/); if (!m) return;
+  try { if (typeof DecompressionStream === "undefined") throw new Error("呢個瀏覽器唔支援解壓，請用「複製 JSON」再貼入「更新數據」");
+    let b = m[1].replace(/-/g, "+").replace(/_/g, "/"); b += "===".slice((b.length + 3) % 4);
+    const bin = atob(b), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const txt = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+    const o = JSON.parse(txt); if (!rawValid(o)) throw new Error("數據格式唔啱");
+    PACK = o; ORDER = ordOf(o); custom = true; cur = null; oK = null; renderAll();
+    try { localStorage.setItem("kyoBotRaw2", txt); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    document.getElementById("msg").textContent = `已由手機擷取載入 ${ORDER.length} 隻：${ORDER.join("、")}`; toast(`已載入手機擷取嘅數據：${ORDER.join("、")}`);
+  } catch (e) { toast("自動載入失敗：" + e.message); } }
 document.getElementById("load").onclick = () => { const m = document.getElementById("msg");
   try { const o = JSON.parse(document.getElementById("ta").value.trim());
     if (!rawValid(o)) { const old = o && !o.v && Object.values(o)[0] && Object.values(o)[0].tf && Object.values(o)[0].tf["1D"] && Object.values(o)[0].tf["1D"].head;
@@ -588,6 +641,7 @@ document.getElementById("oGrid").addEventListener("click", async e => { const b 
 
 try { localStorage.removeItem("kyoBotData"); const saved = localStorage.getItem("kyoBotRaw2"); if (saved) { const o = JSON.parse(saved); if (rawValid(o)) { PACK = o; ORDER = ordOf(o); custom = true; } } } catch (e) {}
 renderAll();
+importHash();
 }
 </script>
 </body>

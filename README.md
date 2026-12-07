@@ -10,6 +10,8 @@ Trading AI Bot（測試：HSI、HSI1!（Red 清單）、NDX（Green 清單））
 另附 **TradingView 原版 Dashboard**（三個表格，照原本文字同顏色）。
 
 - 網頁：`index.html`（單一檔案，直接用瀏覽器打開）
-- 更新數據：網頁底「更新數據」有 Console script，喺 TradingView 網頁版執行後貼返 JSON 入網頁
+- 更新數據（網頁底「更新數據」）：
+  - 手機：複製「書籤碼」加入瀏覽器書籤，喺 TradingView 圖表頁撳書籤，完成後撳「開啟 Trading AI Bot」自動載入
+  - 電腦：Chrome Console 執行 script，貼返 JSON 入網頁
 
 > 只係將指標數據按固定規則整理，唔係投資建議。
