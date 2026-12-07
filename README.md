@@ -1,6 +1,6 @@
 # tradingview_AI-BOT
 
-Trading AI Bot（測試：NDX、TSLA、AVGO（Green 清單））——用 TradingView 上 **TL+CTX 8.5** 同 **Context Indicators V9.1** 嘅 Dashboard 數據（1H / 4H / 1D / 1W / 1M），按固定規則做 4 步分析：
+Trading AI Bot（測試：NDX、TSLA、AVGO、NVDA、MU（Green 清單）；HSI、HSI1!、700、9988（Red 清單））——用 TradingView 上 **TL+CTX 8.5** 同 **Context Indicators V9.1** 嘅 Dashboard 數據（1H / 4H / 1D / 1W / 1M），按固定規則做 4 步分析：
 
 1. **走勢**：綜合評分 · 5-Phase EMA · M2 趨勢線 → 上升 / 跌勢 / 轉勢
 2. **波幅空間**：1D / 1W / 1M 現時波幅、波幅(1)、波幅(2)，向上 / 向下空間以 H / L 減現價嘅差值顯示
