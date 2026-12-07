@@ -173,7 +173,8 @@ textarea{width:100%;min-height:110px;background:#0e1118;color:var(--ink);border:
   <p class="sub" id="meta"></p>
   <div class="seg" role="radiogroup" aria-label="1W / 1M 數據來源" id="modeSeg"><button role="radio" aria-checked="true" data-m="view">1W / 1M：同 TradingView 1D 畫面</button><button role="radio" aria-checked="false" data-m="live">1W / 1M：本週 / 本月即時 K 線</button></div>
   <p class="src" id="modeNote" style="margin-top:6px"></p>
-  <div class="seg" role="radiogroup" aria-label="3R 3S 波幅空間" id="ampSeg"><button role="radio" aria-checked="true" data-a="1">3R 3S 空間：波幅(1) 平均</button><button role="radio" aria-checked="false" data-a="2">3R 3S 空間：波幅(2) 10 根最大</button></div>
+  <div class="seg" role="radiogroup" aria-label="R / S 波幅空間" id="ampSeg"><button role="radio" aria-checked="true" data-a="1">R / S 空間：波幅(1) 平均</button><button role="radio" aria-checked="false" data-a="2">R / S 空間：波幅(2) 10 根最大</button></div>
+  <div class="seg" role="radiogroup" aria-label="R / S 數量" id="nSeg"><span style="padding:7px 6px 7px 10px;font-size:14px;color:var(--mute)">R / S 數量</span><button role="radio" aria-checked="false" data-n="3">3</button><button role="radio" aria-checked="false" data-n="4">4</button><button role="radio" aria-checked="false" data-n="5">5</button><button role="radio" aria-checked="false" data-n="6">6</button><button role="radio" aria-checked="false" data-n="7">7</button><button role="radio" aria-checked="false" data-n="8">8</button></div>
   <div class="tix" id="tix" aria-label="Bot 判斷"></div>
  </div>
 </header>
@@ -181,7 +182,7 @@ textarea{width:100%;min-height:110px;background:#0e1118;color:var(--ink);border:
 <section class="band" id="summary">
  <div class="wrap">
   <h2>Bot 判斷總表</h2>
-  <p class="sub">撳欄位標題排序，再撳一次反向。預設：走勢分由高至低。</p>
+  <p class="sub">撳欄位標題排序，再撳一次反向。預設：走勢分由高至低。R / S 只列最接近現價嘅 3 個，全部見逐隻分析 Step 4。</p>
   <div class="scroll"><table class="sumt"><thead><tr id="sh"></tr></thead><tbody id="sb"></tbody></table></div>
  </div>
 </section>
@@ -213,7 +214,7 @@ textarea{width:100%;min-height:110px;background:#0e1118;color:var(--ink);border:
    <tr><td><b>Step 1 走勢</b><br>綜合評分 · 5-Phase · M2</td><td>綜合評分取自每個時框自己圖表（只有嗰個圖表先顯示）；5-Phase 同 M2 取自 1D 圖 Dashboard（同你畫面一樣）。三個 factor 各計 −2 至 +2：<br>綜合評分 ≥70 +2、≥55 +1、≥45 0、&gt;40 −1、≤40 −2（同 TL+CTX 評級門檻一致）；<br>5-Phase SUPER BUY +2、BUY +1、WAIT 0、SELL −1、SUPER SELL −2；<br>M2 /100 ≥80 +2、≥60 +1、&gt;40 0、&gt;20 −1、≤20 −2（對應 ⇈100 · ↑80 · →50 · ↓20 · ⇊0）。<br>短線分 = 1H×1、4H×1.5、1D×3 加權平均；長線分 = 1W×4、1M×4.5 加權平均（權重同 TL+CTX 時框加權）。<br>短線、長線都 ≥ +1.5 → <b>上升</b>；都 ≤ −1.5 → <b>跌勢</b>；兩者唔一致或者短線接近零 → <b>轉勢</b>。</td></tr>
    <tr><td><b>Step 2 波幅空間</b><br>1D · 1W · 1M</td><td>數據取自 1D 圖 Context Dashboard（預設，同 TradingView 畫面一致）；切換「本週 / 本月即時 K 線」就改用 1W / 1M 圖自己嘅 Dashboard。<br>波幅(1) = 本根波幅 − 平均波幅（MA1）；負數代表平均波幅未用盡。H/L·波幅(1) = 按平均波幅推算本根高 / 低位，✓ = 已經到咗。<br>波幅(2)·High 10 = 本根波幅 − 10 根最大波幅；H/L·波幅(2) = 按 10 根最大波幅推算嘅極值高 / 低位。<br>向上空間 = 推算高位 ÷ 現價 − 1；向下空間 = 推算低位 ÷ 現價 − 1。</td></tr>
    <tr><td><b>Step 3 動能</b><br>MACD★ · MACD % · RSI</td><td>數據來源同 Step 2。<br>動能分 = MACD★（S-BUY +2、BUY +1、將/剛金叉 +0.5、WAIT 0、將/剛死叉 −0.5、SELL −1、S-SELL −2）＋ MACD %（數值 ÷ 100，限 ±1；▲ 收窄 / 轉強 +0.5，▼ −0.5）＋ RSI★（BUY +1、S-BUY +2… 再加 ⇈ +0.5 / ⇊ −0.5）。≥ +1.5 動能轉強，≤ −1.5 動能偏弱。<br>轉勢訊號（最多 9 個）：1H / 4H / 1D MACD★ 偏多、1D / 1W / 1M MACD % ▲、1D / 1W / 1M RSI(5) &lt; 30。Step 1 判跌勢但轉勢訊號 ≥ 6 → 改判 <b>轉勢（跌 → 升 觀察）</b>；上升趨勢反之。</td></tr>
-   <tr><td><b>Step 4 3R 3S</b><br>1M → 1W → 1D</td><td>① 揀波幅空間：波幅(1)（平均波幅推算 H / L）或波幅(2)（10 根最大波幅推算 H / L），頂部切換。<br>② 由 1M、1W、1D 圖嘅 R1–R5 / S1–S5，各揀 2R 2S：只揀喺嗰個時框波幅空間內嘅位（向上到 H、向下到 L，容差 = 日線平均波幅 × 25%，最少 0.25%），再揀最接近現價嘅 2 個；空間內唔夠就用空間外最近嘅補上並註明。標籤格式：[M] EMA 150 : 22618.47（M = 月、W = 週、D = 日）。<br>③ 由 6 個候選揀最接近現價、喺波幅空間內嘅 3R 3S；同距離按 1M → 1W → 1D 優先。不同時框同價位（容差內）合併，保留較高時框標籤，其餘列為共振。R① / S① = 最接近現價。</td></tr>
+   <tr><td><b>Step 4 R / S</b><br>1M → 1W → 1D</td><td>① 揀波幅空間：波幅(1)（平均波幅推算 H / L）或波幅(2)（10 根最大波幅推算 H / L），再揀 R / S 數量 N（3–8，預設 8），頂部切換。<br>② 由各時框圖嘅 R1–R5 / S1–S5 揀候選：1M 2R 2S、1W 3R 3S、1D 3R 3S。只揀喺嗰個時框波幅空間內嘅位（向上到 H、向下到 L，容差 = 日線平均波幅 × 25%，最少 0.25%），再揀最接近現價嘅；空間內唔夠就用空間外最近嘅補上並註明。標籤格式：[M] EMA 150 : 22618.47（M = 月、W = 週、D = 日）。<br>③ 由候選揀最接近現價、喺波幅空間內嘅 N 個 R / S；同距離按 1M → 1W → 1D 優先。不同時框同價位（相差 0.15% 內）合併，保留較高時框標籤，其餘列為共振；合併後唔夠 N 個，就由各時框配額以外最近嘅位補上。R① / S① = 最接近現價。</td></tr>
   </tbody></table></div>
  </div>
 </section>
@@ -287,7 +288,8 @@ function botClose(sym){ // 優先用 1D 圖最後一枝 K 線收市價；冇就�
 }
 
 function botAnalyze(key, sym, opt){
-  const AMP = opt && opt.amp === 2 ? 2 : 1, AN = AMP === 2 ? "波幅(2)" : "波幅(1)";
+  const AMP = opt && opt.amp === 2 ? 2 : 1, AN = AMP === 2 ? "波幅(2)" : "波幅(1)", NRS = Math.max(3, Math.min(8, (opt && +opt.n) || 8));
+  const QUOTA = {"1M": 2, "1W": 3, "1D": 3}, DEDUP = 0.15; // 各時框候選數；跨時框同價位合併容差 0.15%
   const C = botClose(sym);
   // ── Step 1：走勢 ──
   const s1 = BOT_TFS.map(([tf, lab, w]) => { const t = sym.tf[tf]; const h0 = bsp(t.head[0]);
@@ -329,6 +331,7 @@ function botAnalyze(key, sym, opt){
     const amp = bnum(x["Amp (Now)"]), na = bnum(x["Amp (Now/Avg)"]), nh = bnum(x["Amp (Now/High·10)"]);
     const avg = na > 0 ? amp / (na / 100) : NaN;
     return {lab, w, v1, v2, hl1, hl2, amp, na, nh, avg, avgPct: avg / C * 100,
+      uP1: hl1 ? hl1.h - C : NaN, dP1: hl1 ? hl1.l - C : NaN, uP2: hl2 ? hl2.h - C : NaN, dP2: hl2 ? hl2.l - C : NaN,
       up1: hl1 ? (hl1.h / C - 1) * 100 : NaN, dn1: hl1 ? (hl1.l / C - 1) * 100 : NaN,
       up2: hl2 ? (hl2.h / C - 1) * 100 : NaN, dn2: hl2 ? (hl2.l / C - 1) * 100 : NaN,
       used: v1 >= 0, left1: v1 < 0 ? -v1 : 0, left2: v2 < 0 ? -v2 : 0 }; });
@@ -337,8 +340,8 @@ function botAnalyze(key, sym, opt){
   const upFar = Math.max(d1.hl2 ? d1.hl2.h : C, w1.hl1 ? w1.hl1.h : C), dnFar = Math.min(d1.hl2 ? d1.hl2.l : C, w1.hl1 ? w1.hl1.l : C);
   const skew = wavg(s2.map(r => [(r.up1 + r.dn1), r.w])); // >0 = 向上空間 > 向下空間
 
-  // ── Step 4：用揀定嘅波幅(1) 或 (2) 空間 → 1M → 1W → 1D 各揀最接近現價、喺波幅空間內嘅 2R 2S → 再揀最接近現價嘅 3R 3S ──
-  const tol = Math.max(0.25, 0.25 * d1.avgPct); // 波幅邊界 / 跨時框合併容差 = 日線平均波幅 × 25%（最少 0.25%）
+  // ── Step 4：用揀定嘅波幅(1) 或 (2) 空間 → 1M 2R2S、1W 3R3S、1D 3R3S（喺波幅空間內、最接近現價）→ 再揀最接近現價嘅 N 個 R / S ──
+  const tol = Math.max(0.25, 0.25 * d1.avgPct); // 波幅空間邊界容差 = 日線平均波幅 × 25%（最少 0.25%）
   const TFL = {"1M": "M", "1W": "W", "1D": "D"}, PRI = {"1M": 0, "1W": 1, "1D": 2};
   const bad = [];
   sym.tf["1D"].f.forEach(r => { const x = bsp(r); const d = bnum(x[3]); if (Math.abs(d) > 50) bad.push(`${x[1]} ${x[2]}（距離 ${x[3]}）`); });
@@ -350,13 +353,16 @@ function botAnalyze(key, sym, opt){
       const side = lv.filter(l => l.isR === isR && (isR ? l.p > C : l.p < C)).map(l => ({...l, gap: Math.abs(l.dist), edge,
         inRoom: edge != null && (isR ? l.p <= edge * (1 + tol / 100) : l.p >= edge * (1 - tol / 100))}));
       const ins = side.filter(l => l.inRoom).sort((a, b) => a.gap - b.gap), outs = side.filter(l => !l.inRoom).sort((a, b) => a.gap - b.gap);
-      return [...ins, ...outs].slice(0, 2); };
-    return {tf, L, room, R: pick(true), S: pick(false)}; });
+      return [...ins, ...outs]; };
+    const aR = pick(true), aS = pick(false);
+    return {tf, L, room, R: aR.slice(0, QUOTA[tf]), S: aS.slice(0, QUOTA[tf]), xR: aR.slice(QUOTA[tf]), xS: aS.slice(QUOTA[tf])}; });
+  const order = (a, b) => (b.inRoom - a.inRoom) || (a.gap - b.gap) || (PRI[a.tf] - PRI[b.tf]);
   function finalPick(isR){ const pool = [];
-    cands.forEach(c => (isR ? c.R : c.S).forEach(l => { // 1M 先入，低時框同價位（容差內）當共振
-      let m = null; pool.forEach(q => { const g = Math.abs(q.p / l.p - 1) * 100; if (q.tf !== l.tf && g <= tol && (!m || g < m.g)) m = {q, g}; });
-      if (m) m.q.also.push(l); else pool.push({...l, also: []}); }));
-    return pool.sort((a, b) => (b.inRoom - a.inRoom) || (a.gap - b.gap) || (PRI[a.tf] - PRI[b.tf])).slice(0, 3).sort((a, b) => isR ? a.p - b.p : b.p - a.p); }
+    const add = (l, extra) => { let m = null; pool.forEach(q => { const g = Math.abs(q.p / l.p - 1) * 100; if (q.tf !== l.tf && g <= DEDUP && (!m || g < m.g)) m = {q, g}; });
+      if (m) m.q.also.push(l); else pool.push({...l, also: [], extra}); };
+    cands.forEach(c => (isR ? c.R : c.S).forEach(l => add(l, false))); // 1M 先入，低時框同價位（0.15% 內）當共振
+    if (pool.length < NRS) cands.flatMap(c => isR ? c.xR : c.xS).sort(order).forEach(l => { if (pool.length < NRS) add(l, true); }); // 合併後唔夠 N 個 → 由各時框配額以外最近嘅位補上
+    return pool.sort(order).slice(0, NRS).sort((a, b) => isR ? a.p - b.p : b.p - a.p); }
   const RR = finalPick(true), SS = finalPick(false);
 
   // ── Bot 結論 ──
@@ -368,7 +374,7 @@ function botAnalyze(key, sym, opt){
   else if (/跌 → 升/.test(sub)) plan = `轉勢未確認：試探倉只宜喺 S① ${fp(sA)} 附近，收市跌穿 S② ${fp(sB)} 就止蝕；要日線收市企穩 R① ${fp(r1)} 先算轉勢確認，之後目標 R② ${fp(r2)} / R③ ${fp(r3)}。`;
   else plan = `以減倉為主：反彈到 R① ${fp(r1)} / R② ${fp(r2)} 減持；跌穿 S① ${fp(sA)} 代表短線弱勢延續，下一站 S② ${fp(sB)} / S③ ${fp(sC)}。`;
 
-  return {key, sym: sym.sym, C, s1, ST, LT, TS, base, baseSub, cls, sub, s3, MS, bull, bear, s2, upNear, dnNear, upFar, dnFar, skew, tol, AMP, AN, cands, RR, SS, bad, plan};
+  return {key, sym: sym.sym, C, s1, ST, LT, TS, base, baseSub, cls, sub, s3, MS, bull, bear, s2, upNear, dnNear, upFar, dnFar, skew, tol, AMP, AN, NRS, QUOTA, DEDUP, cands, RR, SS, bad, plan};
 }
 if (typeof module !== "undefined") module.exports = {botAnalyze, botClose};
 
@@ -475,7 +481,8 @@ const pct = v => isNaN(v) ? "—" : (v > 0 ? "+" : "") + v.toFixed(2) + "%";
 const CLR = {"上升":"#089981","跌勢":"#f23645","轉勢":"#e0a526"};
 const ptc = v => v >= 2 ? "p2" : v >= 0.75 ? "p1" : v > -0.75 ? "p0" : v > -2 ? "n1" : "n2";
 const pts = v => `<span class="pt ${ptc(v)}">${v > 0 ? "+" : ""}${Math.round(v * 100) / 100}</span>`;
-let AMP = 1; try { if (localStorage.getItem("kyoBotAmp") === "2") AMP = 2; } catch (e) {}
+let AMP = 1, NRS = 8; try { if (localStorage.getItem("kyoBotAmp") === "2") AMP = 2; const n = +localStorage.getItem("kyoBotN"); if (n >= 3 && n <= 8) NRS = n; } catch (e) {}
+const CN = "①②③④⑤⑥⑦⑧";
 let PACK = RAWPACK, MODE = "view", DATA = {}, QUOTES = {}, ORDER = RAWORDER.slice(), RES = {}, srt = {k: "TS", d: -1}, cur = null, custom = false, oK = null, oT = "1D", oTables = [];
 const dpOf = k => (QUOTES[k] && QUOTES[k].dp != null) ? QUOTES[k].dp : (RES[k] && RES[k].C > 1000 ? 0 : 2);
 
@@ -483,7 +490,7 @@ function meter(label, v, max, col){ const w = Math.min(50, Math.abs(v) / max * 5
   return `<div class="meter"><span>${label}</span><div class="bar"><i style="left:${left}%;width:${w}%;background:${col}"></i></div><span class="v">${v > 0 ? "+" : ""}${v.toFixed(2)}</span></div>`; }
 
 function analyzeAll(){ DATA = botFromRaw(PACK, MODE); QUOTES = {}; RES = {};
-  ORDER.forEach(k => { if (!PACK.d[k]) return; QUOTES[k] = rawQuote(PACK.d[k]); if (DATA[k] && Object.keys(DATA[k].tf).length === 5) RES[k] = botAnalyze(k, DATA[k], {amp: AMP}); }); }
+  ORDER.forEach(k => { if (!PACK.d[k]) return; QUOTES[k] = rawQuote(PACK.d[k]); if (DATA[k] && Object.keys(DATA[k].tf).length === 5) RES[k] = botAnalyze(k, DATA[k], {amp: AMP, n: NRS}); }); }
 const ordOf = o => Array.isArray(o.order) ? o.order.filter(k => o.d[k]).concat(Object.keys(o.d).filter(k => !o.order.includes(k))) : Object.keys(o.d);
 const srcTxt = () => MODE === "view" ? "數據來源：<b>1D 圖</b> Context Dashboard，同你 TradingView 1D 畫面逐字一樣（收市時 1W / 1M 欄顯示上一枝已完成 K 線）。" : "數據來源：<b>各時框自己圖表</b>嘅 Context Dashboard；1W / 1M = 本週 / 本月未完成 K 線，同 1D 畫面唔同。";
 
@@ -502,6 +509,7 @@ function renderTix(){
   document.getElementById("meta").textContent = `${ORDER.join("、")} · 數據：TL+CTX 8.5 + Context Indicators V9.1（1H / 4H / 1D / 1W / 1M）· ${span(PACK)} 擷取 · ${custom ? "你貼入嘅數據" : META.note}`;
   document.querySelectorAll("#modeSeg button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.m === MODE)));
   document.querySelectorAll("#ampSeg button").forEach(b => b.setAttribute("aria-checked", String(+b.dataset.a === AMP)));
+  document.querySelectorAll("#nSeg button").forEach(b => b.setAttribute("aria-checked", String(+b.dataset.n === NRS)));
   document.getElementById("modeNote").innerHTML = MODE === "view" ? "而家：Step 2 / Step 3 全部用 <b>1D 圖</b> Context Dashboard，數字同你 TradingView 畫面一樣。收市時（冇即時 K 線）你嘅 Context 會喺 1W / 1M 欄顯示上一枝已完成嘅週 / 月 K 線。" : "而家：1W / 1M 改用 <b>1W / 1M 圖自己</b>嘅 Dashboard，即係今個星期 / 今個月未完成嘅 K 線；會同你 1D 畫面嘅 1W / 1M 欄唔同。";
   document.getElementById("tix").innerHTML = ORDER.filter(k => RES[k]).map(k => { const A = RES[k], q = QUOTES[k] || {}, dp = dpOf(k), c = CLR[A.cls];
     const flags = /升 → 跌/.test(A.sub) || A.cls === "上升" ? A.bear : A.bull;
@@ -512,7 +520,7 @@ function renderTix(){
      ${meter("走勢分", A.TS, 6, A.TS >= 0 ? "#089981" : "#f23645")}
      ${meter("動能分", A.MS, 4.5, A.MS >= 0 ? "#089981" : "#f23645")}
      <div class="meter"><span>${/升 → 跌/.test(A.sub) || A.cls === "上升" ? "轉弱訊號" : "轉勢訊號"}</span><div class="dots">${dots}</div><span class="v">${flags.length}/9</span></div>
-     <div class="mini3">${ch(A.RR[0], "r", "R①")}${ch(A.RR[1], "r", "R②")}${ch(A.RR[2], "r", "R③")}${ch(A.SS[0], "s", "S①")}${ch(A.SS[1], "s", "S②")}${ch(A.SS[2], "s", "S③")}</div></article>`; }).join("");
+     <div class="mini3">${ch(A.RR[0], "r", "R①")}${ch(A.RR[1], "r", "R②")}${ch(A.RR[2], "r", "R③")}${ch(A.SS[0], "s", "S①")}${ch(A.SS[1], "s", "S②")}${ch(A.SS[2], "s", "S③")}</div><p class="src" style="margin:6px 0 0">顯示最接近現價嘅 3 個；全部 ${A.RR.length}R ${A.SS.length}S 見逐隻分析 Step 4。</p></article>`; }).join("");
 }
 
 const COLS = [
@@ -547,15 +555,16 @@ function step1(A){
    <div class="conc">短線分 ${pts(A.ST)}（1H×1 · 4H×1.5 · 1D×3）· 長線分 ${pts(A.LT)}（1W×4 · 1M×4.5）→ Step 1 判 <b>${A.base}</b>：${esc(A.baseSub)}${A.cls !== A.base ? `<br>加入 Step 3 轉勢訊號後 → <b>${A.cls}</b>：${esc(A.sub)}` : ""}</div></div>`;
 }
 function step2(A){
-  const dp = dpOf(A.key);
+  const dp = dpOf(A.key), sp = (x, c) => isNaN(x) ? "—" : `<span class="${c}">${x > 0 ? "+" : ""}${fmt(x, dp)}</span>`, spt = x => isNaN(x) ? "—" : (x > 0 ? "+" : "") + fmt(x, dp);
   const bars = A.s2.map(r => { const lo = Math.min(r.hl2 ? r.hl2.l : A.C, r.hl1 ? r.hl1.l : A.C, A.C), hi = Math.max(r.hl2 ? r.hl2.h : A.C, r.hl1 ? r.hl1.h : A.C, A.C); const pos = v => ((v - lo) / (hi - lo) * 100).toFixed(2);
     const marks = [...A.RR, ...A.SS].filter(l => l.p >= lo && l.p <= hi).map(l => `<i class="lv ${l.isR ? "r" : "s"}" style="left:${pos(l.p)}%" title="${esc(lbl(l))}"></i>`).join("");
-    return `<div class="rrow"><div class="lab"><b>${r.lab}　波幅(1) ${r.v1 > 0 ? "+" : ""}${r.v1}${r.used ? " ✓ 已到平均" : " 未用盡"} · 波幅(2) ${r.v2}</b><span>向上 <span class="up">${pct(r.up1)}</span> / <span class="up">${pct(r.up2)}</span> · 向下 <span class="dn">${pct(r.dn1)}</span> / <span class="dn">${pct(r.dn2)}</span></span></div>
+    const src = r.lab === "1D" ? "" : `<span class="src" style="display:inline">${MODE === "view" ? "（1D 圖數據）" : `（${r.lab} 圖即時 K 線）`}</span>`;
+    return `<div class="rrow"><div class="lab"><b>${r.lab}${src}　現時波幅 ${fmt(r.amp, dp)}（平均嘅 ${isNaN(r.na) ? "—" : r.na + "%"}）· 波幅(1) ${r.v1 > 0 ? "+" : ""}${r.v1}${r.used ? " ✓ 已到平均" : " 未用盡"} · 波幅(2) ${r.v2}</b><span>向上（到 H1 / H2）${sp(r.uP1, "up")} / ${sp(r.uP2, "up")} · 向下（到 L1 / L2）${sp(r.dP1, "dn")} / ${sp(r.dP2, "dn")}</span></div>
      <div class="track">${r.hl2 ? `<i class="o" style="left:${pos(r.hl2.l)}%;width:${(pos(r.hl2.h) - pos(r.hl2.l)).toFixed(2)}%"></i>` : ""}${r.hl1 ? `<i class="in" style="left:${pos(r.hl1.l)}%;width:${(pos(r.hl1.h) - pos(r.hl1.l)).toFixed(2)}%"></i>` : ""}${marks}<i class="c" style="left:${pos(A.C)}%"></i></div>
      <div class="ticks"><span>L2 ${fmt(r.hl2 && r.hl2.l, dp)}</span><span>L1 ${fmt(r.hl1 && r.hl1.l, dp)}</span><span style="color:#fff">現 ${fmt(A.C, dp)}</span><span>H1 ${fmt(r.hl1 && r.hl1.h, dp)}</span><span>H2 ${fmt(r.hl2 && r.hl2.h, dp)}</span></div></div>`; }).join("");
   const d = A.s2[0], w = A.s2[1], m = A.s2[2];
-  const txt = `日線平均波幅約 ${d.avgPct.toFixed(2)}%，${d.used ? "今日已經用盡平均波幅" : `今日仲有約 ${fmt(d.left1, dp)} 未用`}；按平均波幅推算向上空間 ${pct(d.up1)}、向下 ${pct(d.dn1)}。週線向上 ${pct(w.up1)}（極值 ${pct(w.up2)}），月線向上 ${pct(m.up1)}（極值 ${pct(m.up2)}）。${A.skew > 0 ? "三個時框加權後，向上空間大過向下空間（現價較近今根 K 線低位）。" : "三個時框加權後，向下空間大過向上空間（現價較近今根 K 線高位）。"}`;
-  return `<div class="pan"><span class="step">STEP 2 · 波幅空間（1D · 1W · 1M）</span><div class="rng">${bars}</div><p class="sub" style="margin:0">深藍 = 平均波幅推算 L1–H1；淺藍 = 10 根最大波幅推算 L2–H2；白線 = 現價；紅 / 綠線 = Bot 最終揀嘅 3R / 3S。</p><p class="src">${srcTxt()}</p><div class="conc">${esc(txt)}</div></div>`;
+  const txt = `日線現時波幅 ${fmt(d.amp, dp)}，平均波幅約 ${fmt(d.avg, dp)}（${d.avgPct.toFixed(2)}%），${d.used ? "今日已經用盡平均波幅" : `今日仲有約 ${fmt(d.left1, dp)} 未用`}；按平均波幅推算向上空間 ${spt(d.uP1)}、向下 ${spt(d.dP1)}。週線向上 ${spt(w.uP1)}（極值 ${spt(w.uP2)}），月線向上 ${spt(m.uP1)}（極值 ${spt(m.uP2)}）。${A.skew > 0 ? "三個時框加權後，向上空間大過向下空間（現價較近今根 K 線低位）。" : "三個時框加權後，向下空間大過向上空間（現價較近今根 K 線高位）。"}`;
+  return `<div class="pan"><span class="step">STEP 2 · 波幅空間（1D · 1W · 1M）</span><div class="rng">${bars}</div><p class="sub" style="margin:0">向上 / 向下 = H1、H2、L1、L2 減現價嘅差值（正數 = 高過現價）。深藍 = 平均波幅推算 L1–H1；淺藍 = 10 根最大波幅推算 L2–H2；白線 = 現價；紅 / 綠線 = Bot 最終揀嘅 R / S。</p><p class="src">${srcTxt()}</p><div class="conc">${esc(txt)}</div></div>`;
 }
 function step3(A){
   const rows = A.s3.map(r => `<tr><td><b>${r.lab}</b></td><td>${esc(r.macd).replace(" / ", " ")} ${pts(r.mR)}</td><td>${esc(r.pctTxt)} ${pts(r.pS)}</td><td>${isNaN(r.rsi) ? "—" : r.rsi} <span class="sub">${r.zone}</span></td><td>${esc(r.rs)} ${pts(r.rR)}</td><td>${pts(r.M)}</td><td>${r.label}</td></tr>`).join("");
@@ -565,20 +574,20 @@ function step3(A){
 }
 function step4(A){
   const dp = dpOf(A.key), fin = new Map();
-  A.RR.forEach((l, i) => { fin.set(l, "R" + "①②③"[i]); l.also.forEach(a => fin.set(a, "R" + "①②③"[i])); });
-  A.SS.forEach((l, i) => { fin.set(l, "S" + "①②③"[i]); l.also.forEach(a => fin.set(a, "S" + "①②③"[i])); });
+  A.RR.forEach((l, i) => { fin.set(l, "R" + CN[i]); l.also.forEach(a => fin.set(a, "R" + CN[i])); });
+  A.SS.forEach((l, i) => { fin.set(l, "S" + CN[i]); l.also.forEach(a => fin.set(a, "S" + CN[i])); });
   const isFin = l => [...fin.keys()].find(k => k.tf === l.tf && k.id === l.id);
   const roomTxt = l => l.inRoom ? `喺 ${l.tf} ${A.AN} 空間內（${l.isR ? "H" : "L"} ${fmt(l.edge, dp)}）` : (l.edge == null ? `${l.tf} ${A.AN} 冇${l.isR ? "向上" : "向下"}空間` : `超出 ${l.tf} ${A.AN} 空間（${l.isR ? "H" : "L"} ${fmt(l.edge, dp)}）`);
   const item = (l, cl) => { const f = isFin(l); return `<div class="${cl}${f ? " fin" : ""}"><b>${esc(lbl(l))}</b>${f ? ` <span style="background:var(--amb);color:#111;border-radius:4px;padding:0 5px;font-size:11.5px;font-weight:700">${fin.get(f)}</span>` : ""}<em>距現價 ${pct(l.dist)} · ${roomTxt(l)}</em></div>`; };
-  const blocks = A.cands.map(c => `<div class="tfc"><div class="tfh"><b>${c.tf}</b><span>↑ ${A.AN} H ${fmt(c.room.h, dp)}${c.room.up == null ? "（已低過現價）" : ` <span class="up">${pct((c.room.up / A.C - 1) * 100)}</span>`}</span><span>↓ ${A.AN} L ${fmt(c.room.l, dp)}${c.room.dn == null ? "（已高過現價）" : ` <span class="dn">${pct((c.room.dn / A.C - 1) * 100)}</span>`}</span></div>
+  const blocks = A.cands.map(c => `<div class="tfc"><div class="tfh"><b>${c.tf}</b><span>揀 ${A.QUOTA[c.tf]}R ${A.QUOTA[c.tf]}S</span><span>↑ ${A.AN} H ${fmt(c.room.h, dp)}${c.room.up == null ? "（已低過現價）" : ` <span class="up">${pct((c.room.up / A.C - 1) * 100)}</span>`}</span><span>↓ ${A.AN} L ${fmt(c.room.l, dp)}${c.room.dn == null ? "（已高過現價）" : ` <span class="dn">${pct((c.room.dn / A.C - 1) * 100)}</span>`}</span></div>
     <div class="tfl"><div>${c.R.map(l => item(l, "r")).join("") || "<em>冇阻力位</em>"}</div><div>${c.S.map(l => item(l, "s")).join("") || "<em>冇支持位</em>"}</div></div></div>`).join("");
-  const row = (l, i, isR) => `<div class="lr3 ${isR ? "r" : "s"}"><span class="id">${isR ? "R" : "S"}${"①②③"[i]}</span><span class="lb">${esc(lbl(l))}</span><span class="d ${isR ? "dn" : "up"}">${pct(l.dist)}</span><span class="cf">${roomTxt(l)}${l.also.length ? " · 共振 " + esc(l.also.map(lbl).join("、")) : ""}</span></div>`;
+  const row = (l, i, isR) => `<div class="lr3 ${isR ? "r" : "s"}"><span class="id">${isR ? "R" : "S"}${CN[i]}</span><span class="lb">${esc(lbl(l))}</span><span class="d ${isR ? "dn" : "up"}">${pct(l.dist)}</span><span class="cf">${roomTxt(l)}${l.also.length ? " · 共振 " + esc(l.also.map(lbl).join("、")) : ""}${l.extra ? " · 補位（合併後唔夠 " + A.NRS + " 個，由配額以外最近嘅位補上）" : ""}</span></div>`;
   const lad = [...A.RR.map((l, i) => [l, i]).reverse().map(([l, i]) => row(l, i, true)), `<div class="cur">現價 ${fmt(A.C, dp)}</div>`, ...A.SS.map((l, i) => row(l, i, false))].join("");
-  return `<div class="pan"><span class="step">STEP 4 · 3R 3S（${A.AN} 空間 → 1M → 1W → 1D 各揀 2R 2S → 最接近現價嘅 3R 3S）</span>${A.bad.length ? `<div class="warn">⚠ 自訂支撐/阻力位設定疑似套錯股票：${esc(A.bad.join("、"))}</div>` : ""}
-   <div class="tgl">① 波幅空間：用 <b>${A.AN}</b>${AMP === 2 ? "（10 根最大波幅推算）" : "（平均波幅推算）"}，喺頂部可以切換。</div>
-   <b style="font-size:13.5px;color:var(--hi)">② 各時框揀 2R 2S（優先次序 1M → 1W → 1D；喺波幅空間內、最接近現價）</b>${blocks}
-   <b style="font-size:13.5px;color:var(--hi)">③ 最終 3R 3S（最接近現價、喺波幅空間內）</b><div class="lad">${lad}</div>
-   <p class="sub" style="margin:0">波幅空間邊界容差 ±${A.tol.toFixed(2)}%（日線平均波幅 × 25%，最少 0.25%）；空間內唔夠 2 個位就用空間外最近嘅補上並註明。不同時框同價位（容差內）合併，保留較高時框標籤、列為共振；同距離按 1M → 1W → 1D 優先。</p></div>`;
+  return `<div class="pan"><span class="step">STEP 4 · ${A.NRS}R ${A.NRS}S（${A.AN} 空間 → 1M 2R2S · 1W 3R3S · 1D 3R3S → 最接近現價嘅 ${A.NRS}R ${A.NRS}S）</span>${A.bad.length ? `<div class="warn">⚠ 自訂支撐/阻力位設定疑似套錯股票：${esc(A.bad.join("、"))}</div>` : ""}
+   <div class="tgl">① 波幅空間用 <b>${A.AN}</b>${AMP === 2 ? "（10 根最大波幅推算）" : "（平均波幅推算）"}，R / S 數量 <b>${A.NRS}</b>，喺頂部可以切換。</div>
+   <b style="font-size:13.5px;color:var(--hi)">② 各時框揀候選（1M 2R2S · 1W 3R3S · 1D 3R3S；優先次序 1M → 1W → 1D；喺波幅空間內、最接近現價）</b>${blocks}
+   <b style="font-size:13.5px;color:var(--hi)">③ 最終 ${A.NRS}R ${A.NRS}S（最接近現價、喺波幅空間內）</b><div class="lad">${lad}</div>
+   <p class="sub" style="margin:0">波幅空間邊界容差 ±${A.tol.toFixed(2)}%（日線平均波幅 × 25%，最少 0.25%）；空間內唔夠 2 個位就用空間外最近嘅補上並註明。不同時框同價位（相差 0.15% 內）合併，保留較高時框標籤、列為共振；合併後唔夠 ${A.NRS} 個就由配額以外最近嘅位補上；同距離按 1M → 1W → 1D 優先。</p></div>`;
 }
 function renderDetail(){
   const keys = ORDER.filter(k => RES[k]); if (!cur || !RES[cur]) cur = keys[0];
@@ -592,7 +601,8 @@ function renderAll(){ analyzeAll(); renderTix(); renderSum(); renderDetail(); re
   document.getElementById("notes").innerHTML = [
     custom ? `而家用緊你貼入嘅數據（${span(PACK)}）。撳「還原內置數據」可以返去內置版本。` : `內置數據：你嘅 TradingView layout（tYJLhOVY），${span(PACK)} 逐隻股票、逐個圖表時框（1H / 4H / 1D / 1W / 1M）讀出三個 Dashboard 嘅原文同顏色，再用 SHA-256 同圖表核對過，一字不差。${META.note}。`,
     "Step 2 / Step 3 預設全部用 1D 圖 Context Dashboard，同你 TradingView 畫面一樣；頂部可以切換做 1W / 1M 圖自己嘅即時 K 線。港股收市後請等 15 分鐘先擷取，延遲報價先會入齊。",
-    "Step 4：先揀波幅(1) 或波幅(2) 做空間，1M → 1W → 1D 圖各揀喺空間內、最接近現價嘅 2R 2S，再由 6 個候選揀最接近現價嘅 3R 3S；不同時框同價位合併，保留較高時框標籤。",
+    "Step 4：先揀波幅(1) 或波幅(2) 做空間同 R / S 數量（3–8），1M 揀 2R 2S、1W 同 1D 各揀 3R 3S（喺空間內、最接近現價），再揀最接近現價嘅 N 個；不同時框同價位合併，保留較高時框標籤。",
+    "Step 2 嘅 1W / 1M：預設用 1D 圖 Dashboard。美股收市時 1D 圖嘅 1M 欄顯示上一個月已完成 K 線；你喺 1M 圖見到嘅係今個月未完成嘅 K 線。想對返 1M 圖，頂部揀「1W / 1M：本週 / 本月即時 K 線」。",
     "綜合評分只會喺嗰個時框自己嘅圖表顯示，所以 Step 1 嘅綜合評分逐個圖表讀；5-Phase 同 M2 喺每個圖表都一樣，取 1D 圖。Step 4 嘅 R1–R5 / S1–S5 同自訂位取 1D 圖，共振參考加埋 1W / 1M 圖嘅 R/S。",
     "現價 = 1D 圖最後一枝 K 線收市價；升跌 % 對上一個交易日收市。",
     ...ORDER.filter(k => RES[k] && RES[k].bad.length).map(k => `${k} 嘅 TL+CTX 自訂 S/R 出現「${RES[k].bad.join("、")}」，相信係其他股票（例如 HSI）嘅設定冇綁定股票代號而套用咗落嚟，Bot 已排除；建議喺 TL+CTX 設定填返股票代號。`),
@@ -627,6 +637,7 @@ document.getElementById("load").onclick = () => { const m = document.getElementB
     try { localStorage.setItem("kyoBotRaw2", JSON.stringify(o)); } catch (e) {}
   } catch (e) { m.textContent = "載入失敗：" + e.message; } };
 document.getElementById("reset").onclick = () => { PACK = RAWPACK; ORDER = RAWORDER.slice(); custom = false; cur = null; oK = null; try { localStorage.removeItem("kyoBotRaw2"); } catch (e) {} renderAll(); document.getElementById("msg").textContent = "已還原內置數據"; };
+document.getElementById("nSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || +b.dataset.n === NRS) return; NRS = +b.dataset.n; try { localStorage.setItem("kyoBotN", String(NRS)); } catch (x) {} renderAll(); });
 document.getElementById("ampSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || +b.dataset.a === AMP) return; AMP = +b.dataset.a; try { localStorage.setItem("kyoBotAmp", String(AMP)); } catch (x) {} renderAll(); });
 document.getElementById("modeSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.dataset.m === MODE) return; MODE = b.dataset.m; renderAll(); });
 
