@@ -123,6 +123,16 @@ textarea{width:100%;min-height:110px;background:#0e1118;color:var(--ink);border:
 .tvtab td{border:var(--bw) solid var(--bd);padding:4px 8px;white-space:pre;line-height:1.35;font-size:13px;font-variant-numeric:normal}
 .tvtab td.tvt{font-size:12.5px}.tvtab td.tvs{font-size:13.5px}.tvtab td.tvn{font-size:15px}.tvtab td.tvl{font-size:18px}
 .mini3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.miniN{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.tk .sect{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;margin-bottom:-4px}
+.tk .sect b{color:var(--hi);font-weight:600}
+.scr{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:4px;align-items:center}
+.scr .lbl{font-size:13px;color:var(--ink);margin-inline-end:4px}
+.scr .tvc{font-size:12.5px;padding:3px 2px;text-align:center}
+.scr .tvc small{font-weight:500;opacity:.85;margin-inline-end:3px;font-size:11px}
+.updd{display:flex;justify-content:flex-end;margin-bottom:6px}
+.updd div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px;text-align:end;font-size:12.5px;color:var(--mute);line-height:1.4}
+.updd b{display:block;font:700 15px "Inter Tight",sans-serif;color:var(--hi)}
 .chip3{border-radius:7px;padding:6px 8px;font-size:12px;display:flex;flex-direction:column;gap:1px;line-height:1.35}
 .chip3 .t{color:var(--mute);line-height:1.3}
 .chip3 .t i{font-style:normal;font-weight:700;color:var(--hi);margin-inline-end:4px}
@@ -169,6 +179,7 @@ textarea{width:100%;min-height:110px;background:#0e1118;color:var(--ink);border:
 <body>
 <header class="band top">
  <div class="wrap">
+  <div class="updd"><div id="upDate"></div></div>
   <h1 id="ttl"></h1>
   <p class="sub" id="meta"></p>
   <div class="seg" role="radiogroup" aria-label="1W / 1M 數據來源" id="modeSeg"><button role="radio" aria-checked="true" data-m="view">1W / 1M：同 TradingView 1D 畫面</button><button role="radio" aria-checked="false" data-m="live">1W / 1M：本週 / 本月即時 K 線</button></div>
@@ -182,7 +193,7 @@ textarea{width:100%;min-height:110px;background:#0e1118;color:var(--ink);border:
 <section class="band" id="summary">
  <div class="wrap">
   <h2>Bot 判斷總表</h2>
-  <p class="sub">撳欄位標題排序，再撳一次反向。預設：走勢分由高至低。R / S 只列最接近現價嘅 3 個，全部見逐隻分析 Step 4。</p>
+  <p class="sub">撳欄位標題排序，再撳一次反向。預設：走勢分由高至低。總表 R / S 只列最接近現價嘅 3 個；上面每隻股票嘅卡同逐隻分析 Step 4 有齊頂部揀嘅數量。</p>
   <div class="scroll"><table class="sumt"><thead><tr id="sh"></tr></thead><tbody id="sb"></tbody></table></div>
  </div>
 </section>
@@ -506,6 +517,8 @@ function headline(){
 
 function renderTix(){
   document.getElementById("ttl").textContent = headline();
+  { const ts = Object.values(PACK.d).flatMap(x => Object.values(x.tf).map(t => t.ts)).filter(Boolean);
+    document.getElementById("upDate").innerHTML = `Upload Date<b>${ts.length ? hkt(Math.max(...ts), true) + " HKT" : "—"}</b>${custom ? "你貼入嘅數據" : "TradingView Dashboard 擷取"}`; }
   document.getElementById("meta").textContent = `${ORDER.join("、")} · 數據：TL+CTX 8.5 + Context Indicators V9.1（1H / 4H / 1D / 1W / 1M）· ${span(PACK)} 擷取 · ${custom ? "你貼入嘅數據" : META.note}`;
   document.querySelectorAll("#modeSeg button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.m === MODE)));
   document.querySelectorAll("#ampSeg button").forEach(b => b.setAttribute("aria-checked", String(+b.dataset.a === AMP)));
@@ -520,7 +533,13 @@ function renderTix(){
      ${meter("走勢分", A.TS, 6, A.TS >= 0 ? "#089981" : "#f23645")}
      ${meter("動能分", A.MS, 4.5, A.MS >= 0 ? "#089981" : "#f23645")}
      <div class="meter"><span>${/升 → 跌/.test(A.sub) || A.cls === "上升" ? "轉弱訊號" : "轉勢訊號"}</span><div class="dots">${dots}</div><span class="v">${flags.length}/9</span></div>
-     <div class="mini3">${ch(A.RR[0], "r", "R①")}${ch(A.RR[1], "r", "R②")}${ch(A.RR[2], "r", "R③")}${ch(A.SS[0], "s", "S①")}${ch(A.SS[1], "s", "S②")}${ch(A.SS[2], "s", "S③")}</div><p class="src" style="margin:6px 0 0">顯示最接近現價嘅 3 個；全部 ${A.RR.length}R ${A.SS.length}S 見逐隻分析 Step 4。</p></article>`; }).join("");
+     <div class="scr"><span class="lbl">綜合評分</span>${["60","240","1D","1W","1M"].map((t, i) => { const tf = (DATA[k] || {tf: {}}).tf[t] || {}, c = (tf.col || {}).score, r = A.s1[i];
+        return `<span class="tvc" title="${esc(r.lab + " " + r.score + " " + r.rating)}"${c ? ` style="background:linear-gradient(${c.bg},${c.bg}),${c.tb || "#131722"};color:${c.fg}"` : ""}><small>${r.lab}</small>${r.score}</span>`; }).join("")}</div>
+     <div class="sect"><span>阻力 <b>${A.RR.length}R</b></span><span>${A.AN} 空間</span></div>
+     <div class="miniN">${A.RR.map((l, i) => ch(l, "r", "R" + CN[i])).join("") || '<span class="src">冇阻力位</span>'}</div>
+     <div class="sect"><span>支持 <b>${A.SS.length}S</b></span><span>${A.AN} 空間</span></div>
+     <div class="miniN">${A.SS.map((l, i) => ch(l, "s", "S" + CN[i])).join("") || '<span class="src">冇支持位</span>'}</div>
+     <p class="src" style="margin:2px 0 0">按頂部設定：${A.AN}（${AMP === 2 ? "10 根最大波幅" : "平均波幅"}）空間 · ${A.NRS}R ${A.NRS}S；R① / S① 最接近現價。${A.RR.length < A.NRS || A.SS.length < A.NRS ? "可用嘅位唔夠，所以少過 " + A.NRS + " 個。" : ""}</p></article>`; }).join("");
 }
 
 const COLS = [
