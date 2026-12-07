@@ -129,6 +129,20 @@ textarea{width:100%;min-height:110px;background:#0e1118;color:var(--ink);border:
 .scr{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:4px;align-items:center}
 .scr .lbl{font-size:13px;color:var(--ink);margin-inline-end:4px;min-width:92px;white-space:nowrap}
 .scr.r3{grid-template-columns:auto repeat(3,minmax(0,1fr))}
+.rmx{display:flex;flex-direction:column;gap:7px;background:#1f2330;border-radius:9px;padding:9px 10px}
+.rmx .hd{display:grid;grid-template-columns:30px minmax(0,1fr) 82px 82px;gap:6px;font-size:12px;color:var(--mute);align-items:end}
+.rmx .hd b{color:var(--hi);font-weight:600;font-size:13px;grid-column:1/3}
+.rmx .hd span{text-align:end}
+.rmr{display:grid;grid-template-columns:30px minmax(0,1fr) 82px 82px;gap:2px 6px;align-items:center}
+.rmr .tf{font:700 13px "Inter Tight",sans-serif;color:var(--hi)}
+.mbar{position:relative;height:12px;background:#2a2f3d;border-radius:6px}
+.mbar i{position:absolute;top:0;bottom:0;display:block}
+.mbar .o{background:rgba(41,98,255,.30);border-radius:6px}
+.mbar .in{background:rgba(41,98,255,.85);border-radius:5px;top:2px;bottom:2px}
+.mbar .c{width:2px;background:#fff;top:-3px;bottom:-3px;border-radius:1px}
+.rmr .u,.rmr .d{font:600 12.5px "Inter Tight",sans-serif;text-align:end;white-space:nowrap}
+.rmr .u{color:#5fd4ad}.rmr .d{color:#ff7a85}.rmr .na{color:var(--mute);font-weight:500;font-family:inherit;font-size:12px}
+.rmr .note{grid-column:2/5;font-size:11.5px;color:var(--mute);line-height:1.35}
 .scr .rm{background:rgba(8,153,129,.16);border:1px solid rgba(8,153,129,.45);color:#5fd4ad;border-radius:5px;text-align:center;padding:3px 2px;font:600 12.5px "Inter Tight",sans-serif;white-space:nowrap}
 .scr .rm small{font-weight:500;color:var(--mute);margin-inline-end:3px;font-size:11px}
 .scr .rm.no{background:rgba(120,123,134,.16);border-color:rgba(120,123,134,.45);color:var(--mute)}
@@ -539,13 +553,21 @@ function renderTix(){
      <div class="meter"><span>${/升 → 跌/.test(A.sub) || A.cls === "上升" ? "轉弱訊號" : "轉勢訊號"}</span><div class="dots">${dots}</div><span class="v">${flags.length}/9</span></div>
      <div class="scr"><span class="lbl">綜合評分</span>${["60","240","1D","1W","1M"].map((t, i) => { const tf = (DATA[k] || {tf: {}}).tf[t] || {}, c = (tf.col || {}).score, r = A.s1[i];
         return `<span class="tvc" title="${esc(r.lab + " " + r.score + " " + r.rating)}"${c ? ` style="background:linear-gradient(${c.bg},${c.bg}),${c.tb || "#131722"};color:${c.fg}"` : ""}><small>${r.lab}</small>${r.score}</span>`; }).join("")}</div>
-     <div class="scr r3"><span class="lbl">波幅上升空間</span>${A.s2.map(r => { const v = AMP === 2 ? r.uP2 : r.uP1, hl = AMP === 2 ? r.hl2 : r.hl1, ok = !isNaN(v) && v > 0;
-        return `<span class="rm${ok ? "" : " no"}" title="${esc(`${r.lab} ${A.AN} H ${hl ? fmt(hl.h, dp) : "—"} − 現價 ${fmt(A.C, dp)}${ok ? `（${pct(v / A.C * 100)}）` : ""}`)}"><small>${r.lab}</small>${ok ? "+" + fmt(v, dp) : "已到頂"}</span>`; }).join("")}</div>
+     <div class="rmx"><div class="hd"><b>波幅空間（${A.AN}）</b><span>↑ 上升空間</span><span>↓ 下跌空間</span></div>${A.s2.map(r => {
+        const hl = AMP === 2 ? r.hl2 : r.hl1, up = AMP === 2 ? r.uP2 : r.uP1, dn = AMP === 2 ? r.dP2 : r.dP1;
+        const lo = Math.min(r.hl2 ? r.hl2.l : A.C, r.hl1 ? r.hl1.l : A.C, A.C), hi = Math.max(r.hl2 ? r.hl2.h : A.C, r.hl1 ? r.hl1.h : A.C, A.C), ps = v => ((v - lo) / ((hi - lo) || 1) * 100).toFixed(1);
+        const band = (x, c) => x ? `<i class="${c}" style="left:${ps(x.l)}%;width:${(ps(x.h) - ps(x.l)).toFixed(1)}%"></i>` : "";
+        const tip = `${r.lab} ${A.AN} H ${hl ? fmt(hl.h, dp) : "—"} / L ${hl ? fmt(hl.l, dp) : "—"} · 現價 ${fmt(A.C, dp)}`;
+        const uTxt = !isNaN(up) && up > 0 ? `+${fmt(up, dp)}<br><span class="na">${pct(up / A.C * 100)}</span>` : `<span class="na">已到頂</span>`;
+        const dTxt = !isNaN(dn) && dn < 0 ? `${fmt(dn, dp)}<br><span class="na">${pct(dn / A.C * 100)}</span>` : `<span class="na">已跌穿</span>`;
+        const st = AMP === 2 ? `波幅(2) ${r.v2}` : `波幅(1) ${r.v1 > 0 ? "+" : ""}${r.v1}${r.used ? " ✓ 已到平均" : " 未用盡"}`;
+        return `<div class="rmr" title="${esc(tip)}"><span class="tf">${r.lab}</span><div class="mbar">${band(r.hl2, "o")}${band(r.hl1, "in")}<i class="c" style="left:${ps(A.C)}%"></i></div><span class="u">${uTxt}</span><span class="d">${dTxt}</span>
+          <span class="note">現時波幅 ${fmt(r.amp, dp)}（平均嘅 ${isNaN(r.na) ? "—" : r.na + "%"}）· ${st}${r.lab !== "1D" && MODE === "view" ? " · 1D 圖數據" : ""}</span></div>`; }).join("")}</div>
      <div class="sect"><span>阻力 <b>${A.RR.length}R</b></span><span>${A.AN} 空間</span></div>
      <div class="miniN">${A.RR.map((l, i) => ch(l, "r", "R" + CN[i])).join("") || '<span class="src">冇阻力位</span>'}</div>
      <div class="sect"><span>支持 <b>${A.SS.length}S</b></span><span>${A.AN} 空間</span></div>
      <div class="miniN">${A.SS.map((l, i) => ch(l, "s", "S" + CN[i])).join("") || '<span class="src">冇支持位</span>'}</div>
-     <p class="src" style="margin:2px 0 0">按頂部設定：${A.AN}（${AMP === 2 ? "10 根最大波幅" : "平均波幅"}）空間 · ${A.NRS}R ${A.NRS}S；波幅上升空間 = ${A.AN} H − 現價；R① / S① 最接近現價。${A.RR.length < A.NRS || A.SS.length < A.NRS ? "可用嘅位唔夠，所以少過 " + A.NRS + " 個。" : ""}</p></article>`; }).join("");
+     <p class="src" style="margin:2px 0 0">按頂部設定：${A.AN}（${AMP === 2 ? "10 根最大波幅" : "平均波幅"}）空間 · ${A.NRS}R ${A.NRS}S；上升 / 下跌空間 = ${A.AN} H / L − 現價（深藍 = 波幅(1)，淺藍 = 波幅(2)，白線 = 現價）；R① / S① 最接近現價。${A.RR.length < A.NRS || A.SS.length < A.NRS ? "可用嘅位唔夠，所以少過 " + A.NRS + " 個。" : ""}</p></article>`; }).join("");
 }
 
 const COLS = [
