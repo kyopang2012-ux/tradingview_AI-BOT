@@ -543,7 +543,11 @@ const s2Src = "數據來源：<b>1D = 1D 圖、1W = 1W 圖、1M = 1M 圖</b>嘅 
 const rngLH = (r, C) => { const v = [C]; [r.hl1, r.hl2].forEach(x => { if (x) v.push(x.l, x.h); }); return [Math.min(...v), Math.max(...v)]; };
 const invNote = r => r.hl1 && r.hl1.l > r.hl1.h ? "今根波幅已超過平均 2 倍，所以 L1 高過 H1（TradingView 原數）" : "";
 const barLab = r => { if (r.lab === "1D" || !(r.bt > 0)) return ""; const d = new Date(r.bt * 1000 + 8 * 3600e3);
+  // 期貨（例如 HSI1!）夜期由前一晚開始：週 K 線喺週五晚開始 → 標返下個星期一；月 K 線喺上月尾開始 → 標返下個月
+  if (r.lab === "1W") { const w = d.getUTCDay(); if (w === 5 || w === 6 || w === 0) d.setUTCDate(d.getUTCDate() + (w === 5 ? 3 : w === 6 ? 2 : 1)); }
+  else if (d.getUTCDate() >= 20) d.setUTCDate(d.getUTCDate() + 15);
   return r.lab === "1W" ? `${d.getUTCMonth() + 1}/${d.getUTCDate()} 週` : `${d.getUTCFullYear()} 年 ${d.getUTCMonth() + 1} 月`; };
+const spc = (x, isUp) => isNaN(x) ? "—" : isUp ? (x > 0 ? `<span class="up">${pct(x)}</span>` : "已到頂") : (x < 0 ? `<span class="dn">${pct(x)}</span>` : "已跌穿"); // 總表：升穿 H1 / 跌穿 L1 同卡片一樣顯示文字
 
 function headline(){
   const A = ORDER.map(k => RES[k]).filter(Boolean);
@@ -603,8 +607,8 @@ const COLS = [
   {k:"MS", l:"動能分", v:A => A.MS, d:A => pts(A.MS)},
   {k:"bull", l:"轉勢訊號", v:A => A.bull.length, d:A => `${A.bull.length}/9`},
   {k:"avg", l:"平均綜合評分", v:A => A.s1.reduce((a, r) => a + r.score, 0) / A.s1.length, d:A => (A.s1.reduce((a, r) => a + r.score, 0) / A.s1.length).toFixed(1)},
-  {k:"d1", l:"1D 空間 ↑ / ↓", v:A => A.s2[0].up1, d:A => `<span class="up">${pct(A.s2[0].up1)}</span> / <span class="dn">${pct(A.s2[0].dn1)}</span>`},
-  {k:"w1", l:"1W 空間 ↑ / ↓", v:A => A.s2[1].up1, d:A => `<span class="up">${pct(A.s2[1].up1)}</span> / <span class="dn">${pct(A.s2[1].dn1)}</span>`},
+  {k:"d1", l:"1D 空間 ↑ / ↓", v:A => A.s2[0].up1, d:A => `${spc(A.s2[0].up1, true)} / ${spc(A.s2[0].dn1, false)}`},
+  {k:"w1", l:"1W 空間 ↑ / ↓", v:A => A.s2[1].up1, d:A => `${spc(A.s2[1].up1, true)} / ${spc(A.s2[1].dn1, false)}`},
   ...[0, 1, 2].map(i => ({k: "r" + i, l: "R" + "①②③"[i], v: A => A.RR[i] ? A.RR[i].dist : 999, d: A => lv(A, A.RR[i])})),
   ...[0, 1, 2].map(i => ({k: "s" + i, l: "S" + "①②③"[i], v: A => A.SS[i] ? -A.SS[i].dist : 999, d: A => lv(A, A.SS[i])}))
 ];
