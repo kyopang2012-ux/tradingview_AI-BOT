@@ -255,7 +255,7 @@ textarea{width:100%;min-height:110px;background:#0e1118;color:var(--ink);border:
   <h2>Bot 規則</h2>
   <p class="sub">全部規則固定、透明，冇人手調整。數據全部來自你嘅 TL+CTX 8.5 同 Context Indicators V9.1 Dashboard。</p>
   <div class="scroll"><table class="rules"><thead><tr><th style="width:150px"><button>步驟</button></th><th><button>規則</button></th></tr></thead><tbody>
-   <tr><td><b>Step 1 走勢</b><br>綜合評分 · 5-Phase · M2</td><td>綜合評分取自每個時框自己圖表（只有嗰個圖表先顯示）；5-Phase 同 M2 取自 1D 圖 Dashboard（同你畫面一樣）。三個 factor 各計 −2 至 +2：<br>綜合評分 ≥70 +2、≥55 +1、≥45 0、&gt;40 −1、≤40 −2（同 TL+CTX 評級門檻一致）；<br>5-Phase SUPER BUY +2、BUY +1、WAIT 0、SELL −1、SUPER SELL −2；<br>M2 /100 ≥80 +2、≥60 +1、&gt;40 0、&gt;20 −1、≤20 −2（對應 ⇈100 · ↑80 · →50 · ↓20 · ⇊0）。<br>短線分 = 1H×1、4H×1.5、1D×3 加權平均；長線分 = 1W×4、1M×4.5 加權平均（權重同 TL+CTX 時框加權）。<br>短線、長線都 ≥ +1.5 → <b>上升</b>；都 ≤ −1.5 → <b>跌勢</b>；兩者唔一致或者短線接近零 → <b>轉勢</b>。</td></tr>
+   <tr><td><b>Step 1 走勢</b><br>綜合評分 · 5-Phase · M2</td><td>綜合評分取自每個時框自己圖表（只有嗰個圖表先顯示）；5-Phase 同 M2 取自 1D 圖 Dashboard（同你畫面一樣）。三個 factor 各計 −2 至 +2：<br>綜合評分 ≥70 +2、≥55 +1、≥45 0、&gt;40 −1、≤40 −2（同 TL+CTX 評級門檻一致）；<br>5-Phase SUPER BUY +2、BUY +1、WAIT 0、SELL −1、SUPER SELL −2；<br>M2 /100 ≥80 +2、≥60 +1、&gt;40 0、&gt;20 −1、≤20 −2（對應 ⇈100 · ↑80 · →50 · ↓20 · ⇊0）；Dashboard 冇數據（顯示「—」，例如上市未夠長嘅月線）當 0 分。<br>短線分 = 1H×1、4H×1.5、1D×3 加權平均；長線分 = 1W×4、1M×4.5 加權平均（權重同 TL+CTX 時框加權）。<br>短線、長線都 ≥ +1.5 → <b>上升</b>；都 ≤ −1.5 → <b>跌勢</b>；兩者唔一致或者短線接近零 → <b>轉勢</b>。</td></tr>
    <tr><td><b>Step 2 波幅空間</b><br>1D · 1W · 1M</td><td>1D 取自 1D 圖、1W 取自 1W 圖、1M 取自 1M 圖嘅 Context Dashboard（即係嗰個時框自己嘅本根 K 線；唔受頂部「動能 1W / 1M」切換影響）。<br>波幅(1) = 本根波幅 − 平均波幅（MA1）；負數代表平均波幅未用盡。H/L·波幅(1) = 按平均波幅推算本根高 / 低位，✓ = 已經到咗。<br>波幅(2)·High 10 = 本根波幅 − 10 根最大波幅；H/L·波幅(2) = 按 10 根最大波幅推算嘅極值高 / 低位。<br>向上空間 = 推算高位 ÷ 現價 − 1；向下空間 = 推算低位 ÷ 現價 − 1。</td></tr>
    <tr><td><b>Step 3 動能</b><br>MACD★ · MACD % · RSI</td><td>數據來源同 Step 2。<br>動能分 = MACD★（S-BUY +2、BUY +1、將/剛金叉 +0.5、WAIT 0、將/剛死叉 −0.5、SELL −1、S-SELL −2）＋ MACD %（數值 ÷ 100，限 ±1；▲ 收窄 / 轉強 +0.5，▼ −0.5）＋ RSI★（BUY +1、S-BUY +2… 再加 ⇈ +0.5 / ⇊ −0.5）。≥ +1.5 動能轉強，≤ −1.5 動能偏弱。<br>轉勢訊號（最多 9 個）：1H / 4H / 1D MACD★ 偏多、1D / 1W / 1M MACD % ▲、1D / 1W / 1M RSI(5) &lt; 30。Step 1 判跌勢但轉勢訊號 ≥ 6 → 改判 <b>轉勢（跌 → 升 觀察）</b>；上升趨勢反之。</td></tr>
    <tr><td><b>Step 4 R / S</b><br>1M → 1W → 1D</td><td>① 揀波幅空間：波幅(1)（平均波幅推算 H / L）或波幅(2)（10 根最大波幅推算 H / L），再揀 R / S 數量 N（3–8，預設 8），頂部切換。<br>② 由各時框圖嘅 R1–R5 / S1–S5 揀候選：1M 2R 2S、1W 3R 3S、1D 3R 3S。只揀喺嗰個時框波幅空間內嘅位（向上到 H、向下到 L，容差 = 日線平均波幅 × 25%，最少 0.25%），再揀最接近現價嘅；空間內唔夠就用空間外最近嘅補上並註明。標籤格式：[M] EMA 150 : 22618.47（M = 月、W = 週、D = 日）。<br>③ 由候選揀最接近現價、喺波幅空間內嘅 N 個 R / S；同距離按 1M → 1W → 1D 優先。不同時框同價位（相差 0.15% 內）合併，保留較高時框標籤，其餘列為共振；合併後唔夠 N 個，就由各時框配額以外最近嘅位補上。R① / S① = 最接近現價。</td></tr>
@@ -320,8 +320,9 @@ function bSig(t){ t = String(t);
   if (/S-BUY|SUPER BUY/.test(t)) return 2; if (/S-SELL|SUPER SELL/.test(t)) return -2;
   if (/BUY/.test(t)) return 1; if (/SELL/.test(t)) return -1;
   if (/將金叉|剛金叉/.test(t)) return 0.5; if (/將死叉|剛死叉/.test(t)) return -0.5; return 0; }
-const ptScore = s => s >= 70 ? 2 : s >= 55 ? 1 : s >= 45 ? 0 : s > 40 ? -1 : -2;
-const ptM2 = v => v >= 80 ? 2 : v >= 60 ? 1 : v > 40 ? 0 : v > 20 ? -1 : -2;
+// 冇數據（例如新上市股票月線 M2 顯示「—」）→ 0 分，唔當偏空
+const ptScore = s => isNaN(s) ? 0 : s >= 70 ? 2 : s >= 55 ? 1 : s >= 45 ? 0 : s > 40 ? -1 : -2;
+const ptM2 = v => isNaN(v) ? 0 : v >= 80 ? 2 : v >= 60 ? 1 : v > 40 ? 0 : v > 20 ? -1 : -2;
 const wavg = (arr) => { let a = 0, w = 0; arr.forEach(([v, ww]) => { a += v * ww; w += ww; }); return w ? a / w : 0; };
 
 function botClose(sym){ // 優先用 1D 圖最後一枝 K 線收市價；冇就由 D / F 表「價格 ÷ (1+距離%)」反推
@@ -578,7 +579,7 @@ function renderTix(){
      ${meter("動能分", A.MS, 4.5, A.MS >= 0 ? "#089981" : "#f23645")}
      <div class="meter"><span>${/升 → 跌/.test(A.sub) || A.cls === "上升" ? "轉弱訊號" : "轉勢訊號"}</span><div class="dots">${dots}</div><span class="v">${flags.length}/9</span></div>
      <div class="scr"><span class="lbl">綜合評分</span>${["60","240","1D","1W","1M"].map((t, i) => { const tf = (DATA[k] || {tf: {}}).tf[t] || {}, c = (tf.col || {}).score, r = A.s1[i];
-        return `<span class="tvc" title="${esc(r.lab + " " + r.score + " " + r.rating)}"${c ? ` style="background:linear-gradient(${c.bg},${c.bg}),${c.tb || "#131722"};color:${c.fg}"` : ""}><small>${r.lab}</small>${r.score}</span>`; }).join("")}</div>
+        return `<span class="tvc" title="${esc(r.lab + " " + r.score + " " + r.rating)}"${c ? ` style="background:linear-gradient(${c.bg},${c.bg}),${c.tb || "#131722"};color:${c.fg}"` : ""}><small>${r.lab}</small>${isNaN(r.score) ? "—" : r.score}</span>`; }).join("")}</div>
      <div class="rmx"><div class="hd2"><b>波幅空間（${A.AN}）</b><span>深藍 (1) · 淺藍 (2)</span></div>${A.s2.map(r => {
         const hl = AMP === 2 ? r.hl2 : r.hl1, up = AMP === 2 ? r.uP2 : r.uP1, dn = AMP === 2 ? r.dP2 : r.dP1;
         const [lo, hi] = rngLH(r, A.C), ps = v => ((v - lo) / ((hi - lo) || 1) * 100).toFixed(1);
@@ -598,6 +599,7 @@ function renderTix(){
      <p class="src" style="margin:2px 0 0">按頂部設定：${A.AN}（${AMP === 2 ? "10 根最大波幅" : "平均波幅"}）空間 · ${A.NRS}R ${A.NRS}S；上升 / 下跌空間 = ${A.AN} H / L − 現價（深藍 = 波幅(1)，淺藍 = 波幅(2)，白線 = 現價）；R① / S① 最接近現價。${A.RR.length < A.NRS || A.SS.length < A.NRS ? "可用嘅位唔夠，所以少過 " + A.NRS + " 個。" : ""}</p></article>`; }).join("");
 }
 
+const avgScore = A => { const v = A.s1.map(r => r.score).filter(x => !isNaN(x)); return v.length ? v.reduce((a, x) => a + x, 0) / v.length : NaN; }; // 冇數據嘅時框唔計入平均
 const COLS = [
   {k:"key", l:"股票", v:A => ORDER.indexOf(A.key), d:A => `<b>${esc(A.key)}</b>`},
   {k:"cls", l:"Bot 判斷", v:A => ({"上升":2,"轉勢":1,"跌勢":0})[A.cls] + A.TS / 100, d:A => `<span class="pill" style="background:${CLR[A.cls]}">${A.cls}</span>`},
@@ -606,7 +608,7 @@ const COLS = [
   {k:"LT", l:"長線", v:A => A.LT, d:A => pts(A.LT)},
   {k:"MS", l:"動能分", v:A => A.MS, d:A => pts(A.MS)},
   {k:"bull", l:"轉勢訊號", v:A => A.bull.length, d:A => `${A.bull.length}/9`},
-  {k:"avg", l:"平均綜合評分", v:A => A.s1.reduce((a, r) => a + r.score, 0) / A.s1.length, d:A => (A.s1.reduce((a, r) => a + r.score, 0) / A.s1.length).toFixed(1)},
+  {k:"avg", l:"平均綜合評分", v:A => avgScore(A), d:A => isNaN(avgScore(A)) ? "—" : avgScore(A).toFixed(1)},
   {k:"d1", l:"1D 空間 ↑ / ↓", v:A => A.s2[0].up1, d:A => `${spc(A.s2[0].up1, true)} / ${spc(A.s2[0].dn1, false)}`},
   {k:"w1", l:"1W 空間 ↑ / ↓", v:A => A.s2[1].up1, d:A => `${spc(A.s2[1].up1, true)} / ${spc(A.s2[1].dn1, false)}`},
   ...[0, 1, 2].map(i => ({k: "r" + i, l: "R" + "①②③"[i], v: A => A.RR[i] ? A.RR[i].dist : 999, d: A => lv(A, A.RR[i])})),
@@ -625,8 +627,8 @@ document.getElementById("sh").addEventListener("click", e => { const b = e.targe
 function step1(A){
   const TK = ["60","240","1D","1W","1M"], sty = c => c ? ` style="background:linear-gradient(${c.bg},${c.bg}),${c.tb || "#131722"};color:${c.fg}"` : "";
   const rows = A.s1.map((r, i) => { const col = ((DATA[A.key] || {}).tf || {})[TK[i]] ? DATA[A.key].tf[TK[i]].col || {} : {};
-    return `<tr><td><b>${r.lab}</b></td><td><span class="cl"><span class="tvc"${sty(col.score)}>${r.score}</span><span class="tvc sm"${sty(col.rating)}>${esc(r.rating)}</span>${pts(r.a)}</span></td><td><span class="cl"><span class="tvc"${sty(col.p5)}>${esc(r.p5)}</span>${pts(r.b)}</span></td><td><span class="cl"><span class="tvc sm"${sty(col.m2ch)}>${esc(String(r.m2ar).replace(/(T\d) /g, "$1"))}</span><span class="tvc"${sty(col.m2v)}>${r.m2}</span>${pts(r.c)}</span></td><td>${pts(r.total)}</td></tr>`; }).join("");
-  return `<div class="pan"><span class="step">STEP 1 · 走勢（綜合評分 · 5-Phase · M2）</span><div class="scroll"><table class="s1t"><thead><tr><th><button>TF</button></th><th><button>綜合評分</button></th><th><button>5-Phase</button></th><th><button>M2 /100</button></th><th><button>合計</button></th></tr></thead><tbody>${rows}</tbody></table></div><p class="src">顏色照 TradingView Dashboard：綜合評分取自各時框圖表，5-Phase 同 M2 取自 1D 圖。</p>
+    return `<tr><td><b>${r.lab}</b></td><td><span class="cl"><span class="tvc"${sty(col.score)}>${isNaN(r.score) ? "—" : r.score}</span><span class="tvc sm"${sty(col.rating)}>${esc(r.rating)}</span>${pts(r.a)}</span></td><td><span class="cl"><span class="tvc"${sty(col.p5)}>${esc(r.p5)}</span>${pts(r.b)}</span></td><td><span class="cl"><span class="tvc sm"${sty(col.m2ch)}>${esc(String(r.m2ar).replace(/(T\d) /g, "$1"))}</span><span class="tvc"${sty(col.m2v)}>${isNaN(r.m2) ? "—" : r.m2}</span>${pts(r.c)}</span></td><td>${pts(r.total)}</td></tr>`; }).join("");
+  return `<div class="pan"><span class="step">STEP 1 · 走勢（綜合評分 · 5-Phase · M2）</span><div class="scroll"><table class="s1t"><thead><tr><th><button>TF</button></th><th><button>綜合評分</button></th><th><button>5-Phase</button></th><th><button>M2 /100</button></th><th><button>合計</button></th></tr></thead><tbody>${rows}</tbody></table></div><p class="src">顏色照 TradingView Dashboard：綜合評分取自各時框圖表，5-Phase 同 M2 取自 1D 圖。${A.s1.some(r => isNaN(r.score) || isNaN(r.m2)) ? "「—」= Dashboard 冇數據（例如上市時間未夠長），當 0 分計。" : ""}</p>
    <div class="conc">短線分 ${pts(A.ST)}（1H×1 · 4H×1.5 · 1D×3）· 長線分 ${pts(A.LT)}（1W×4 · 1M×4.5）→ Step 1 判 <b>${A.base}</b>：${esc(A.baseSub)}${A.cls !== A.base ? `<br>加入 Step 3 轉勢訊號後 → <b>${A.cls}</b>：${esc(A.sub)}` : ""}</div></div>`;
 }
 function step2(A){
@@ -663,7 +665,7 @@ function step4(A){
   return `<div class="pan"><span class="step">STEP 4 · ${A.NRS}R ${A.NRS}S（${A.AN} 空間 → 1M 2R2S · 1W 3R3S · 1D 3R3S → 最接近現價嘅 ${A.NRS}R ${A.NRS}S）</span>${A.bad.length ? `<div class="warn">⚠ 自訂支撐/阻力位設定疑似套錯股票：${esc(A.bad.join("、"))}</div>` : ""}
    <div class="tgl">① 波幅空間用 <b>${A.AN}</b>${AMP === 2 ? "（10 根最大波幅推算）" : "（平均波幅推算）"}，R / S 數量 <b>${A.NRS}</b>，喺頂部可以切換。</div>
    <b style="font-size:13.5px;color:var(--hi)">② 各時框揀候選（1M 2R2S · 1W 3R3S · 1D 3R3S；優先次序 1M → 1W → 1D；喺波幅空間內、最接近現價）</b>${blocks}
-   <b style="font-size:13.5px;color:var(--hi)">③ 最終 ${A.NRS}R ${A.NRS}S（最接近現價、喺波幅空間內）</b><div class="lad">${lad}</div>
+   <b style="font-size:13.5px;color:var(--hi)">③ 最終 ${A.RR.length}R ${A.SS.length}S（最接近現價、喺波幅空間內）</b>${A.RR.length < A.NRS || A.SS.length < A.NRS ? `<p class="src" style="margin:0">Dashboard 喺現價${A.RR.length < A.NRS ? `上面只有 ${A.RR.length} 個阻力位` : ""}${A.RR.length < A.NRS && A.SS.length < A.NRS ? "、" : ""}${A.SS.length < A.NRS ? `下面只有 ${A.SS.length} 個支持位` : ""}，所以少過 ${A.NRS} 個。</p>` : ""}<div class="lad">${lad}</div>
    <p class="sub" style="margin:0">波幅空間邊界容差 ±${A.tol.toFixed(2)}%（日線平均波幅 × 25%，最少 0.25%）；空間內唔夠 2 個位就用空間外最近嘅補上並註明。不同時框同價位（相差 0.15% 內）合併，保留較高時框標籤、列為共振；合併後唔夠 ${A.NRS} 個就由配額以外最近嘅位補上；同距離按 1M → 1W → 1D 優先。</p></div>`;
 }
 function renderDetail(){
